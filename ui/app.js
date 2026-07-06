@@ -33,12 +33,17 @@ class WiFiDensePoseApp {
   constructor() {
     this.components = {};
     this.isInitialized = false;
+    this.simpleMode = document.body?.dataset.uiMode === 'simple';
   }
 
   // Initialize application
   async init() {
     try {
       console.log('Initializing WiFi DensePose UI...');
+
+      if (this.simpleMode) {
+        toastManager.init();
+      }
       
       // Set up error handling
       this.setupErrorHandling();
@@ -50,7 +55,11 @@ class WiFiDensePoseApp {
       this.initializeComponents();
 
       // Initialize enhancements
-      this.initializeEnhancements();
+      if (this.simpleMode) {
+        this.initializeSimpleEnhancements();
+      } else {
+        this.initializeEnhancements();
+      }
 
       // Set up global event listeners
       this.setupEventListeners();
@@ -186,6 +195,11 @@ class WiFiDensePoseApp {
     } catch (error) {
       console.error('Failed to load Training tab components:', error);
     }
+  }
+
+  initializeSimpleEnhancements() {
+    // Keep simple mode focused on the main browser workflow only.
+    // Toasts are initialized early so backend status and errors still surface.
   }
 
   // Initialize enhancement modules

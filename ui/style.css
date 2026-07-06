@@ -784,6 +784,58 @@ body {
   max-width: 800px;
 }
 
+.quick-start-panel,
+.quick-help-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  margin-bottom: var(--space-24);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-start-grid,
+.quick-help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.quick-step-card,
+.quick-help-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-16);
+  background: rgba(var(--color-success-rgb), 0.04);
+}
+
+.quick-step-card h4,
+.quick-help-item h4 {
+  margin-bottom: var(--space-8);
+}
+
+.quick-step-card p,
+.quick-help-item p {
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+
+.quick-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-12);
+}
+
 .key-benefits {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -847,6 +899,37 @@ body {
 .stat-label {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
+}
+
+[data-ui-mode="simple"] .header {
+  padding: var(--space-24) 0;
+}
+
+[data-ui-mode="simple"] .nav-tabs {
+  gap: var(--space-8);
+  margin-bottom: var(--space-20);
+}
+
+[data-ui-mode="simple"] .nav-tab {
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: var(--space-10) var(--space-16);
+}
+
+[data-ui-mode="simple"] .nav-tab.active {
+  background: rgba(var(--color-success-rgb), 0.1);
+  border-color: rgba(var(--color-success-rgb), 0.2);
+}
+
+[data-ui-mode="simple"] .nav-tab::after {
+  display: none;
+}
+
+[data-ui-mode="simple"] .model-control-panel,
+[data-ui-mode="simple"] .split-view-panel,
+[data-ui-mode="simple"] .training-quick-panel,
+[data-ui-mode="simple"] #toggle-debug {
+  display: none !important;
 }
 
 /* Hardware tab styles */
