@@ -7,19 +7,19 @@
     <meta name="description" content="WiFi-based human pose estimation, vital sign detection, and presence sensing through walls">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>WiFi DensePose: Human Tracking Through Walls</title>
+    <title>RuView Local Monitor</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
-<body>
+<body data-ui-mode="simple">
     <!-- Skip to main content link for keyboard/screen reader users -->
     <a href="#dashboard" class="skip-to-content">Skip to main content</a>
 
     <div class="container">
         <!-- Header -->
         <header class="header" role="banner">
-            <h1>WiFi DensePose</h1>
-            <p class="subtitle" data-i18n="dashboard.subtitle">Human Tracking Through Walls Using WiFi Signals</p>
+            <h1>RuView</h1>
+            <p class="subtitle">Simple local monitor for WiFi sensing, live pose view, and system status</p>
             <div class="header-info">
                 <span class="api-version" aria-label="API version"></span>
                 <span class="api-environment" aria-label="Environment"></span>
@@ -29,34 +29,71 @@
 
         <!-- Navigation -->
         <nav class="nav-tabs" role="tablist" aria-label="Main navigation">
-            <button class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true" aria-controls="dashboard">Dashboard</button>
-            <button class="nav-tab" data-tab="hardware" role="tab" aria-selected="false" aria-controls="hardware">Hardware</button>
-            <button class="nav-tab" data-tab="demo" role="tab" aria-selected="false" aria-controls="demo">Live Demo</button>
-            <button class="nav-tab" data-tab="architecture" role="tab" aria-selected="false" aria-controls="architecture">Architecture</button>
-            <button class="nav-tab" data-tab="performance" role="tab" aria-selected="false" aria-controls="performance">Performance</button>
-            <button class="nav-tab" data-tab="applications" role="tab" aria-selected="false" aria-controls="applications">Applications</button>
-            <button class="nav-tab" data-tab="sensing" role="tab" aria-selected="false" aria-controls="sensing">Sensing</button>
-            <button class="nav-tab" data-tab="training" role="tab" aria-selected="false" aria-controls="training">Training</button>
-            <a href="pose-fusion.html" class="nav-tab" style="text-decoration:none">Pose Fusion</a>
-            <a href="observatory.html" class="nav-tab" style="text-decoration:none">Observatory</a>
+            <button class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true" aria-controls="dashboard">Overview</button>
+            <button class="nav-tab" data-tab="hardware" role="tab" aria-selected="false" aria-controls="hardware">Setup</button>
+            <button class="nav-tab" data-tab="demo" role="tab" aria-selected="false" aria-controls="demo">Live View</button>
+            <button class="nav-tab" data-tab="sensing" role="tab" aria-selected="false" aria-controls="sensing">Signal Data</button>
         </nav>
 
         <!-- Dashboard Tab -->
         <section id="dashboard" class="tab-content active" role="tabpanel" aria-labelledby="dashboard">
             <div class="hero-section">
-                <h2 data-i18n="dashboard.title">Revolutionary WiFi-Based Human Pose Detection</h2>
+                <h2>Start Here</h2>
                 <p class="hero-description">
-                    AI can track your full-body movement through walls using just WiFi signals. 
-                    Researchers at Carnegie Mellon have trained a neural network to turn basic WiFi 
-                    signals into detailed wireframe models of human bodies.
+                    This local browser view keeps the main workflow simple:
+                    connect the sensing server, confirm the data source, and open Live View
+                    to see pose and room activity updates.
                 </p>
                 
                 <!-- Error container -->
                 <div class="error-container" style="display: none;"></div>
 
+                <div class="quick-start-panel">
+                    <h3>3-Step Local Setup</h3>
+                    <div class="quick-start-grid">
+                        <div class="quick-step-card">
+                            <span class="quick-step-number">1</span>
+                            <h4>Start The Backend</h4>
+                            <p>Run the sensing server on your PC. The status cards below will show when it is reachable.</p>
+                        </div>
+                        <div class="quick-step-card">
+                            <span class="quick-step-number">2</span>
+                            <h4>Check The Source</h4>
+                            <p>Look for <strong>ESP32</strong>, <strong>SIMULATED</strong>, or <strong>RECONNECTING</strong> so you know what data you are seeing.</p>
+                        </div>
+                        <div class="quick-step-card">
+                            <span class="quick-step-number">3</span>
+                            <h4>Open Live View</h4>
+                            <p>Use the Live View tab to start or stop detection and watch the pose stream in real time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-help-panel">
+                    <h3>What Each Screen Does</h3>
+                    <div class="quick-help-grid">
+                        <div class="quick-help-item">
+                            <h4>Overview</h4>
+                            <p>Shows connection health, system load, room summary, and active capabilities.</p>
+                        </div>
+                        <div class="quick-help-item">
+                            <h4>Setup</h4>
+                            <p>Explains the recommended hardware layout and the main WiFi sensing settings.</p>
+                        </div>
+                        <div class="quick-help-item">
+                            <h4>Live View</h4>
+                            <p>Displays the live pose canvas and the current detection mode.</p>
+                        </div>
+                        <div class="quick-help-item">
+                            <h4>Signal Data</h4>
+                            <p>Shows lower-level sensing details when you want to inspect the incoming stream.</p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Live Status Panel -->
                 <div class="live-status-panel">
-                    <h3 data-i18n="dashboard.status">System Status</h3>
+                    <h3>Connection Status</h3>
                     <div class="status-grid">
                         <div class="component-status" data-component="api">
                             <span class="component-name">API Server</span>
@@ -88,24 +125,24 @@
 
                 <!-- System Metrics -->
                 <div class="system-metrics-panel">
-                    <h3 data-i18n="dashboard.metrics">System Metrics</h3>
+                    <h3>This PC</h3>
                     <div class="metrics-grid">
                         <div class="metric-item">
-                            <span class="metric-label" data-i18n="metrics.cpu">CPU Usage</span>
+                            <span class="metric-label">CPU Usage</span>
                             <div class="progress-bar" data-type="cpu">
                                 <div class="progress-fill normal" style="width: 0%"></div>
                             </div>
                             <span class="cpu-usage">0%</span>
                         </div>
                         <div class="metric-item">
-                            <span class="metric-label" data-i18n="metrics.memory">Memory Usage</span>
+                            <span class="metric-label">Memory Usage</span>
                             <div class="progress-bar" data-type="memory">
                                 <div class="progress-fill normal" style="width: 0%"></div>
                             </div>
                             <span class="memory-usage">0%</span>
                         </div>
                         <div class="metric-item">
-                            <span class="metric-label" data-i18n="metrics.disk">Disk Usage</span>
+                            <span class="metric-label">Disk Usage</span>
                             <div class="progress-bar" data-type="disk">
                                 <div class="progress-fill normal" style="width: 0%"></div>
                             </div>
@@ -116,13 +153,13 @@
 
                 <!-- Features Status -->
                 <div class="features-panel">
-                    <h3 data-i18n="dashboard.features">Features</h3>
+                    <h3>Active Capabilities</h3>
                     <div class="features-status"></div>
                 </div>
 
                 <!-- Live Statistics -->
                 <div class="live-stats-panel">
-                    <h3 data-i18n="dashboard.liveStats">Live Statistics</h3>
+                    <h3>Room Summary</h3>
                     <div class="stats-grid">
                         <div class="stat-item">
                             <span class="stat-label">Active Persons</span>
@@ -139,50 +176,50 @@
                     </div>
                     
                     <div class="zones-panel">
-                        <h4>Zone Occupancy</h4>
+                        <h4>Zone Activity</h4>
                         <div class="zones-summary"></div>
                     </div>
                 </div>
                 
                 <div class="key-benefits">
                     <div class="benefit-card">
-                        <div class="benefit-icon">🏠</div>
-                        <h3>Through Walls</h3>
-                        <p>Works through solid barriers with no line of sight required</p>
+                        <div class="benefit-icon">🖥️</div>
+                        <h3>Runs Locally</h3>
+                        <p>Open the UI in your browser and keep the core workflow on one machine.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📡</div>
+                        <h3>Clear Data Source</h3>
+                        <p>The dashboard tells you whether you are seeing real ESP32 data or a simulated stream.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🧭</div>
+                        <h3>Simple Navigation</h3>
+                        <p>The main flow is reduced to Overview, Setup, Live View, and Signal Data.</p>
                     </div>
                     <div class="benefit-card">
                         <div class="benefit-icon">🔒</div>
-                        <h3>Privacy-Preserving</h3>
-                        <p>No cameras or visual recording - just WiFi signal analysis</p>
-                    </div>
-                    <div class="benefit-card">
-                        <div class="benefit-icon">⚡</div>
-                        <h3>Real-Time</h3>
-                        <p>Maps 24 body regions in real-time at 100Hz sampling rate</p>
-                    </div>
-                    <div class="benefit-card">
-                        <div class="benefit-icon">💰</div>
-                        <h3>Low Cost</h3>
-                        <p>Built using $30 commercial WiFi hardware</p>
+                        <h3>No Camera Needed</h3>
+                        <p>Room sensing and pose estimates come from WiFi data rather than visible cameras.</p>
                     </div>
                 </div>
 
                 <div class="system-stats">
                     <div class="stat" data-stat="body-regions">
                         <span class="stat-value">24</span>
-                        <span class="stat-label">Body Regions</span>
+                        <span class="stat-label">Pose Points</span>
                     </div>
                     <div class="stat" data-stat="sampling-rate">
                         <span class="stat-value">100Hz</span>
-                        <span class="stat-label">Sampling Rate</span>
+                        <span class="stat-label">Refresh Rate</span>
                     </div>
                     <div class="stat" data-stat="accuracy">
                         <span class="stat-value">87.2%</span>
-                        <span class="stat-label">Accuracy (AP@50)</span>
+                        <span class="stat-label">Avg Confidence</span>
                     </div>
                     <div class="stat" data-stat="hardware-cost">
                         <span class="stat-value">$30</span>
-                        <span class="stat-label">Hardware Cost</span>
+                        <span class="stat-label">Typical Setup</span>
                     </div>
                 </div>
             </div>
@@ -190,12 +227,12 @@
 
         <!-- Hardware Tab -->
         <section id="hardware" class="tab-content" role="tabpanel" aria-labelledby="hardware" aria-hidden="true">
-            <h2>Hardware Configuration</h2>
+            <h2>Setup & Hardware</h2>
             
             <div class="hardware-grid">
                 <div class="antenna-section">
-                    <h3>3×3 Antenna Array</h3>
-                    <p class="help-text">Click antennas to toggle their state</p>
+                    <h3>Recommended Sensor Layout</h3>
+                    <p class="help-text">Use this diagram as a quick reference for the sensing layout.</p>
                     <div class="antenna-array">
                         <div class="antenna-grid">
                             <div class="antenna tx active" data-type="TX1"></div>
@@ -223,7 +260,7 @@
                 </div>
 
                 <div class="config-section">
-                    <h3>WiFi Configuration</h3>
+                    <h3>Key Settings</h3>
                     <div class="config-grid">
                         <div class="config-item">
                             <label>Frequency</label>
@@ -244,7 +281,7 @@
                     </div>
 
                     <div class="csi-data">
-                        <h4>Real-time CSI Data</h4>
+                        <h4>Example Signal Readout</h4>
                         <div class="csi-display">
                             <div class="csi-row">
                                 <span>Amplitude:</span>

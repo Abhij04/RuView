@@ -153,16 +153,16 @@ export class LiveDemoTab {
 
           <div class="demo-header">
             <div class="demo-title">
-              <h2>Live Human Pose Detection</h2>
+              <h2>Live View</h2>
               <div class="demo-status">
                 <span class="status-indicator" id="demo-status-indicator"></span>
                 <span class="status-text" id="demo-status-text">Ready</span>
               </div>
             </div>
             <div class="demo-controls">
-              <button class="btn btn--primary" id="start-enhanced-demo">Start Detection</button>
-              <button class="btn btn--secondary" id="stop-enhanced-demo" disabled>Stop Detection</button>
-              <button class="btn btn--accent" id="run-offline-demo">Demo</button>
+              <button class="btn btn--primary" id="start-enhanced-demo">Start Live View</button>
+              <button class="btn btn--secondary" id="stop-enhanced-demo" disabled>Stop Live View</button>
+              <button class="btn btn--accent" id="run-offline-demo">Demo Mode</button>
               <button class="btn btn--primary" id="toggle-debug">Debug Mode</button>
               <select class="zone-select" id="zone-selector">
                 <option value="zone_1">Zone 1</option>
@@ -179,7 +179,7 @@ export class LiveDemoTab {
             
             <div class="demo-sidebar">
               <div class="metrics-panel">
-                <h4>Performance Metrics</h4>
+                <h4>Session Summary</h4>
                 <div class="metric">
                   <label>Connection Status:</label>
                   <span id="connection-status">Disconnected</span>
@@ -203,7 +203,7 @@ export class LiveDemoTab {
               </div>
               
               <div class="pose-source-panel">
-                <h4>Estimation Mode</h4>
+                <h4>Detection Mode</h4>
                 <div class="pose-source-indicator" id="pose-source-indicator">
                   <span class="pose-source-badge pose-source-unknown" id="pose-source-badge">Unknown</span>
                   <p class="pose-source-description" id="pose-source-description">
@@ -256,7 +256,7 @@ export class LiveDemoTab {
               </div>
 
               <div class="setup-guide-panel">
-                <h4>Setup Guide</h4>
+                <h4>Quick Setup Guide</h4>
                 <div class="setup-levels">
                   <div class="setup-level">
                     <span class="setup-level-icon">1x</span>
